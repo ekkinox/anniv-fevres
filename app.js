@@ -60,6 +60,33 @@
     return { days: Math.round((t - today) / DAY_MS), date: new Date(t) };
   }
 
+  // Google Calendar "add event" link: all-day, repeats every year.
+  const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
+  function gcalUrl(p, date) {
+    const end = new Date(date.getTime() + DAY_MS);
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: `🎂 Anniversaire de ${p.name}`,
+      dates: `${ymd(date)}/${ymd(end)}`,
+      recur: "RRULE:FREQ=YEARLY",
+      details: `Calendrier des fêtes de la famille : ${location.origin}${location.pathname}`,
+    });
+    return `https://calendar.google.com/calendar/render?${params}`;
+  }
+  const CAL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
+  function gcalLink(p, date, cls, label) {
+    const a = el("a", cls);
+    a.href = gcalUrl(p, date);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.title = `Ajouter l'anniversaire de ${p.name} à Google Agenda`;
+    if (label != null) {
+      a.innerHTML = CAL_ICON;
+      a.append(el("span", null, label));
+    }
+    return a;
+  }
+
   const fmtLong = (d) => d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const fmtShort = (d) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const joinNames = (names) => names.length < 2 ? names[0] : names.slice(0, -1).join(", ") + " et " + names.at(-1);
@@ -100,6 +127,10 @@
       who.append(el("p", "next-name", names));
       who.append(el("p", "next-date", fmtLong(first.date)));
     }
+    const adds = el("p", "next-adds");
+    first.people.forEach((p) => adds.append(gcalLink(p, first.date, "gcal-chip",
+      first.people.length > 1 ? `Ajouter ${p.name}` : "Ajouter à Google Agenda")));
+    who.append(adds);
 
     const text = el("div", "next-text");
     text.append(lead, who);
@@ -145,11 +176,16 @@
         if (past) li.classList.add("is-past");
         if (month === curMonth && p.day === curDay) li.classList.add("is-today");
         if (nextKeys.has(`${p.month}-${p.day}-${p.name}`)) li.classList.add("is-next");
-        li.append(el("span", "day", String(p.day)));
+        const row = gcalLink(p, daysUntil(p, today).date, "person-link");
+        row.append(el("span", "day", String(p.day)));
         const who = el("span", "who");
         who.append(el("span", "name", p.name));
         if (p.nick) who.append(el("span", "nick", p.nick));
-        li.append(who);
+        row.append(who);
+        const icon = el("span", "gcal-icon");
+        icon.innerHTML = CAL_ICON;
+        row.append(icon);
+        li.append(row);
         list.append(li);
       });
       if (!inMonth.length) list.append(el("li", "empty", "Personne ce mois-ci"));
@@ -158,7 +194,7 @@
     });
 
     document.getElementById("count").textContent =
-      `${people.length} anniversaires`;
+      `${people.length} anniversaires · touchez un nom pour l'ajouter à Google Agenda`;
   }
 
   async function main() {

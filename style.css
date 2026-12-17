@@ -303,14 +303,69 @@ body::before {
   background-position: 0 8px;
 }
 
-.person {
+.person { position: relative; margin: 0 -8px; }
+.person-link {
   display: flex;
   align-items: center;
   gap: 9px;
   min-height: 45px;
-  padding: 4px 0;
+  padding: 4px 8px;
   line-height: 1.15;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background-color .15s ease;
 }
+.person-link:hover { background: var(--soft); }
+.person-link:focus-visible { outline: 3px solid var(--c); outline-offset: -1px; }
+
+.gcal-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--soft);
+  color: var(--c);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.person-link:hover .gcal-icon,
+.person-link:focus-visible .gcal-icon { opacity: 1; }
+@media (hover: none) { .gcal-icon { display: none; } }
+.gcal-icon svg, .gcal-chip svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.next-adds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px !important; }
+.gcal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 10px;
+  font-size: .85rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--chip);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.gcal-chip svg { width: 16px; height: 16px; color: #e8457a; }
+.gcal-chip:hover { border-color: #e8457a; }
+.gcal-chip:focus-visible { outline: 3px solid #e8457a; outline-offset: 2px; }
 .day {
   flex: none;
   display: grid;
@@ -383,8 +438,8 @@ body::before {
 
 /* ---------- Responsive ---------- */
 
-/* Small laptops / tablets in landscape */
-@media (max-width: 1200px) {
+/* Laptops / tablets in landscape: 6 columns only when names have room */
+@media (max-width: 1480px) {
   .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
@@ -422,6 +477,7 @@ body::before {
     box-shadow: 4px 4px 0 var(--shadow);
   }
   .next-after { justify-content: center; }
+  .next-adds { justify-content: center; }
 }
 
 /* Phones */
