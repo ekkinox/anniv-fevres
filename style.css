@@ -138,7 +138,8 @@ body::before {
 .next {
   display: flex;
   align-items: center;
-  gap: 28px;
+  justify-content: center;
+  gap: 36px;
   max-width: 880px;
   margin: 0 auto 36px;
   padding: 22px 30px;
