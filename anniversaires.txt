@@ -1,0 +1,44 @@
+# Anniversaires de la famille
+#
+# Une ligne par personne :  JJ/MM  Prénom Nom
+# Un surnom peut être ajouté entre parenthèses à la fin : il s'affiche en petit sous le nom.
+# Les lignes qui commencent par # sont ignorées. L'ordre n'a pas d'importance.
+
+04/01  Vincent Vuillemin
+30/01  Elliott Vuillemin
+
+05/02  Mamie Fèvre
+09/02  Lucas Gérard Knobloch
+11/02  Sylvain Fèvre
+21/02  Marie Knobloch
+
+04/03  Florie Pfeiffer
+04/03  Anthony Vuillemin
+08/03  Tristan Fèvre
+
+02/04  Romain Gérard
+06/04  Rachel Fèvre Cossin
+07/04  Robin Fèvre
+24/04  Théo Vuillemin
+
+11/06  Jill Greiss Vuillemin
+29/06  Lola Perrin Fèvre
+29/06  Cindy Fèvre
+
+05/07  Sam Vuillemin-Pfeiffer
+
+06/08  Carole Fèvre Vincent (Maminette)
+
+14/09  François Vincent
+
+03/10  Orane Fèvre-Perrin
+14/10  Charlie Vuillemin-Pfeiffer
+24/10  Bertille Vuillemin
+25/10  Valérie Fèvre
+
+08/11  Basile Vuillemin
+25/11  Papi Jacques Fèvre
+
+04/12  Lily Fèvre-Perrin
+16/12  Georges Fèvre
+30/12  Jonathan Vuillemin
