@@ -4,8 +4,8 @@
 # Un surnom peut être ajouté entre parenthèses à la fin : il s'affiche en petit sous le nom.
 # Les lignes qui commencent par # sont ignorées. L'ordre n'a pas d'importance.
 
-04/01  Vincent Vuillemin
-30/01  Elliott Vuillemin
+04/01  Vincent Vuillemin Greis
+30/01  Elliott Vuillemin Greis
 
 05/02  Mamie Fèvre
 09/02  Lucas Gérard Knobloch
