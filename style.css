@@ -203,8 +203,9 @@ body::before {
 .next-date::first-letter { text-transform: uppercase; }
 
 .next-after {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
   gap: 6px 14px;
   margin-top: 14px !important;
   padding-top: 12px;
@@ -220,8 +221,10 @@ body::before {
   color: var(--ink);
   padding: 3px 9px;
   border-radius: 999px;
-  align-self: center;
+  grid-row: span 2;
+  align-self: start;
 }
+.next-after-item { grid-column: 2; }
 .next-after-item strong { color: var(--ink); }
 
 /* ---------- Calendar ---------- */
@@ -476,7 +479,8 @@ body::before {
     margin-bottom: 26px;
     box-shadow: 4px 4px 0 var(--shadow);
   }
-  .next-after { justify-content: center; }
+  .next-after { display: flex; flex-direction: column; align-items: center; }
+  .next-after-label { align-self: center; }
   .next-adds { justify-content: center; }
 }
 
@@ -484,8 +488,6 @@ body::before {
 @media (max-width: 480px) {
   .calendar { grid-template-columns: 1fr; }
   .month-head { padding: 10px 14px 8px; }
-  .next-after { flex-direction: column; align-items: center; gap: 6px; }
-  .next-after-label { align-self: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
