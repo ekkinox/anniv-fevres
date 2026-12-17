@@ -121,7 +121,7 @@ body::before {
   padding: 14px 40px 16px;
   font-family: "Fredoka", "Nunito", sans-serif;
   font-weight: 700;
-  font-size: clamp(1.7rem, 4.4vw, 3.4rem);
+  font-size: clamp(1.6rem, 3.8vw, 3.2rem);
   line-height: 1.1;
   letter-spacing: -0.01em;
   background: var(--paper);
@@ -131,7 +131,7 @@ body::before {
 }
 .title .dash { color: #f0a400; }
 .title .accent { color: #e8457a; }
-.title .year { color: var(--ink); }
+.title .year { color: #f0a400; }
 
 /* ---------- Next birthday callout ---------- */
 
@@ -446,6 +446,13 @@ body::before {
   .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* Title on two lines before it gets too wide */
+@media (max-width: 1100px) {
+  .title h1 { border-radius: 32px; }
+  .title .dash { display: none; }
+  .title .accent { display: block; }
+}
+
 /* Tablets in portrait */
 @media (max-width: 900px) {
   .page { padding: 28px 18px 40px; }
@@ -463,9 +470,7 @@ body::before {
   .theme-toggle { top: 14px; right: 14px; width: 40px; height: 40px; }
   .theme-toggle svg { width: 19px; height: 19px; }
   .title { margin: 44px 0 22px; }
-  .title h1 { padding: 12px 22px 14px; border-radius: 28px; }
-  .title .dash { display: none; }
-  .title .accent { display: block; }
+  .title h1 { padding: 12px 22px 14px; }
   .calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .month { min-height: 0; }
   .month:hover { transform: none; }

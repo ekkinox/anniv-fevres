@@ -69,7 +69,7 @@
       text: `🎂 Anniversaire de ${p.name}`,
       dates: `${ymd(date)}/${ymd(end)}`,
       recur: "RRULE:FREQ=YEARLY",
-      details: `Calendrier des fêtes de la famille : ${location.origin}${location.pathname}`,
+      details: `Calendrier des anniversaires de la famille : ${location.origin}${location.pathname}`,
     });
     return `https://calendar.google.com/calendar/render?${params}`;
   }
