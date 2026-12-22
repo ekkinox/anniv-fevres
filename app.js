@@ -22,26 +22,58 @@
     return n;
   };
 
-  // "JJ/MM  Nom" per line, # for comments.
+  // One person per line: "JJ/MM[/AAAA]  Nom [(Surnom)] [-- JJ/MM/AAAA]".
+  // Lines starting with # are comments.
+  const LINE = /^(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{4}))?\s+(.+?)(?:\s+--\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4}))?$/;
   function parse(text) {
     const people = [];
     text.split(/\r?\n/).forEach((raw, i) => {
       const line = raw.trim();
       if (!line || line.startsWith("#")) return;
-      const m = line.match(/^(\d{1,2})\s*[\/.-]\s*(\d{1,2})\s+(.+)$/);
+      const m = line.match(LINE);
       if (!m) { console.warn(`anniversaires.txt ligne ${i + 1} ignorée :`, raw); return; }
       const day = +m[1], month = +m[2];
       if (month < 1 || month > 12 || day < 1 || day > 31) {
         console.warn(`anniversaires.txt ligne ${i + 1} : date invalide`, raw); return;
       }
       // A trailing "(Surnom)" is shown as a nickname under the name.
-      const nm = m[3].trim().match(/^(.*?)\s*\(([^()]+)\)$/);
-      people.push({ day, month, name: nm ? nm[1] : m[3].trim(), nick: nm ? nm[2].trim() : null });
+      const nm = m[4].trim().match(/^(.*?)\s*\(([^()]+)\)$/);
+      people.push({
+        day, month,
+        name: nm ? nm[1] : m[4].trim(),
+        nick: nm ? nm[2].trim() : null,
+        born: m[3] ? +m[3] : null,
+        died: m[7] ? +m[7] : null,
+      });
     });
     return people.sort((a, b) => a.month - b.month || a.day - b.day || a.name.localeCompare(b.name, "fr"));
   }
 
+  const ans = (n) => `${n} ${n > 1 ? "ans" : "an"}`;
+
+  // Under each name: birth year and the age for the current year —
+  // "aura 42 ans" until the birthday, then "42 ans".
+  function ageLine(p, today) {
+    if (!p.born) return null;
+    if (p.died) return `${p.born} – ${p.died}`;
+    const t = new Date(today);
+    const year = t.getUTCFullYear();
+    const age = year - p.born;
+    const reached = p.month < t.getUTCMonth() + 1 ||
+      (p.month === t.getUTCMonth() + 1 && p.day <= t.getUTCDate());
+    // Under a year old: age in months.
+    const months = (year - p.born) * 12 + (t.getUTCMonth() + 1 - p.month) - (t.getUTCDate() < p.day ? 1 : 0);
+    if (months < 12) return `${p.born} · ${months < 1 ? "moins d'un mois" : `${months} mois`}`;
+    return `${p.born} · ${reached ? "" : "aura "}${ans(age)}`;
+  }
+  // Age reached on a given birthday date (for the callout).
+  const turning = (p, date) => p.born && !p.died ? date.getUTCFullYear() - p.born : null;
+
+  // "?date=AAAA-MM-JJ" in the URL simulates another day (for testing).
   const todayUTC = () => {
+    const q = new URLSearchParams(location.search).get("date");
+    const m = q && q.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
     const d = new Date();
     return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   };
@@ -97,6 +129,7 @@
     if (!people.length) { box.append(el("p", "next-loading", "Aucun anniversaire pour l'instant.")); return; }
 
     const upcoming = people
+      .filter((p) => !p.died)
       .map((p) => ({ ...p, ...daysUntil(p, today) }))
       .sort((a, b) => a.days - b.days);
 
@@ -125,7 +158,9 @@
       counter.append(el("span", "next-unit", first.days === 1 ? "jour" : "jours"));
       lead.append(el("p", "next-kicker", first.days === 1 ? "Prochain anniversaire · demain" : "Prochain anniversaire"));
       who.append(el("p", "next-name", names));
-      who.append(el("p", "next-date", fmtLong(first.date)));
+      const ages = first.people.map((p) => turning(p, first.date)).filter((a) => a);
+      const agePart = first.people.length === 1 && ages.length ? ` · aura ${ans(ages[0])}` : "";
+      who.append(el("p", "next-date", fmtLong(first.date) + agePart));
     }
     const adds = el("p", "next-adds");
     first.people.forEach((p) => adds.append(gcalLink(p, first.date, "gcal-chip",
@@ -141,7 +176,8 @@
       rest.slice(0, 2).forEach((g) => {
         const item = el("span", "next-after-item");
         item.append(el("strong", null, joinNames(g.people.map((p) => p.name))));
-        item.append(document.createTextNode(` · ${fmtShort(g.date)} (J-${g.days})`));
+        const a = g.people.length === 1 ? turning(g.people[0], g.date) : null;
+        item.append(document.createTextNode(` · ${fmtShort(g.date)}${a ? ` · aura ${ans(a)}` : ""} (J-${g.days})`));
         after.append(item);
       });
       text.append(after);
@@ -180,7 +216,15 @@
         row.append(el("span", "day", String(p.day)));
         const who = el("span", "who");
         who.append(el("span", "name", p.name));
-        if (p.nick) who.append(el("span", "nick", p.nick));
+        const age = ageLine(p, today);
+        if (p.nick || age) {
+          const meta = el("span", "meta");
+          if (p.nick) meta.append(el("span", "nick", p.nick));
+          if (p.nick && age) meta.append(document.createTextNode(" · "));
+          if (age) meta.append(el("span", "age", age));
+          who.append(meta);
+        }
+        if (p.died) li.classList.add("is-gone");
         row.append(who);
         const icon = el("span", "gcal-icon");
         icon.innerHTML = CAL_ICON;
@@ -251,7 +295,7 @@
     });
   }
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("year").textContent = new Date(todayUTC()).getUTCFullYear();
   initThemeToggle();
   main();
 })();

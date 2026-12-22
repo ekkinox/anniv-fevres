@@ -1,44 +1,47 @@
 # Anniversaires de la famille
 #
-# Une ligne par personne :  JJ/MM  Prénom Nom
-# Un surnom peut être ajouté entre parenthèses à la fin : il s'affiche en petit sous le nom.
+# Une ligne par personne :  JJ/MM/AAAA  Prénom Nom
+# L'année de naissance est facultative (JJ/MM suffit) : sans elle, l'âge n'est pas affiché.
+# Un surnom peut être ajouté entre parenthèses après le nom : il s'affiche en petit sous le nom.
+# Pour une personne disparue, ajouter -- suivi de la date du décès à la fin de la ligne.
 # Les lignes qui commencent par # sont ignorées. L'ordre n'a pas d'importance.
 
-04/01  Vincent Vuillemin Greis
-30/01  Elliott Vuillemin Greis
+04/01/2020  Vincent Vuillemin Greis
+30/01/2022  Elliott Vuillemin Greis
 
-05/02  Mamie Fèvre
-09/02  Lucas Gérard Knobloch
-11/02  Sylvain Fèvre
-21/02  Marie Knobloch
+05/02/1938  Mamie Fèvre  -- 08/05/2025
+09/02/2026  Lucas Knobloch-Gérard
+11/02/1968  Sylvain Fèvre
+21/02/2000  Marie Knobloch
 
-03/03  Florie Pfeiffer
-04/03  Anthony Vuillemin
-08/03  Tristan Fèvre
+03/03/1988  Florie Pfeiffer
+04/03/1988  Anthony Vuillemin
+08/03/2001  Tristan Fèvre
+15/03/1975  Karine Langlois
 
-02/04  Romain Gérard
-06/04  Rachel Fèvre Cossin
-07/04  Robin Fèvre
-24/04  Théo Vuillemin
+02/04/1991  Romain Gérard
+06/04       Rachel Fèvre Cossin
+07/04/1999  Robin Fèvre
+24/04/2005  Théo Vuillemin
 
-11/06  Jill Greis Vuillemin
-29/06  Lola Perrin Fèvre
-29/06  Cindy Fèvre
+11/06/1988  Jill Greis Vuillemin
+29/06/2006  Lola Perrin Fèvre
+29/06/1980  Cindy Fèvre
 
-05/07  Sam Vuillemin-Pfeiffer
+05/07/2018  Sam Vuillemin-Pfeiffer
 
-06/08  Carole Fèvre Vincent (Maminette)
+06/08/1961  Carole Fèvre Vincent
 
-14/09  François Vincent
+14/09/1956  François Vincent
 
-03/10  Orane Fèvre-Perrin
-14/10  Charlie Vuillemin-Pfeiffer
-24/10  Bertille Vuillemin
-25/10  Valérie Fèvre
+03/10/1971  Orane Fèvre-Perrin
+14/10/2016  Charlie Vuillemin-Pfeiffer
+24/10/2000  Bertille Vuillemin
+25/10/1966  Valérie Fèvre
 
-08/11  Basile Vuillemin
-25/11  Papi Jacques Fèvre
+08/11/1994  Basile Vuillemin
+25/11/1938  Papi Jacques Fèvre
 
-04/12  Lily Fèvre-Perrin
-16/12  Georges Fèvre
-30/12  Jonathan Vuillemin
+04/12/2008  Lily Fèvre-Perrin
+16/12/1962  Georges Fèvre
+30/12/1984  Jonathan Vuillemin

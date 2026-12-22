@@ -400,6 +400,16 @@ body::before {
   margin-top: 1px;
 }
 [data-theme="dark"] .nick { filter: brightness(1.25); }
+.meta {
+  margin-top: 2px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.meta .nick { margin-top: 0; }
+.person.is-gone .name { color: var(--ink-soft); }
+.person.is-gone .day { border-style: dashed; color: var(--ink-soft); border-color: var(--ink-soft); }
 
 .person.is-next .day,
 .person.is-today .day {
@@ -408,9 +418,8 @@ body::before {
   color: #fff;
   box-shadow: 0 0 0 4px var(--soft);
 }
-.person.is-next .who::after,
 .person.is-today .who::after {
-  content: "bientôt";
+  content: "aujourd'hui";
   display: inline-block;
   margin-top: 3px;
   padding: 1px 7px;
@@ -421,7 +430,6 @@ body::before {
   background: var(--c);
   border-radius: 999px;
 }
-.person.is-today .who::after { content: "aujourd'hui"; }
 
 .empty {
   min-height: 45px;
